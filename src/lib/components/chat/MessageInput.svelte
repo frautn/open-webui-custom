@@ -2684,46 +2684,7 @@
 										</svelte:fragment>
 
 										<!-- Retired menu label: keep its translation. {$i18n.t('Integrations')} -->
-										<svelte:fragment slot="integrations">
-											{#if showWebSearchButton || showImageGenerationButton || showVideoGenerationButton || showCodeInterpreterButton || showToolsButton || showSkillsButton || (toggleFilters && toggleFilters.length > 0)}
-												<IntegrationsMenu
-													divider={!showMachineMenuItem}
-													{selectedMachineId}
-													{machineSkills}
-													bind:show={showInputMenu}
-													bind:tab={inputMenuTab}
-													selectedModels={selectedModelIds}
-													{toggleFilters}
-													{showWebSearchButton}
-													{showImageGenerationButton}
-													{showVideoGenerationButton}
-													{showCodeInterpreterButton}
-													{showSkillsButton}
-													bind:selectedToolIds
-													bind:selectedSkillIds
-													bind:selectedFilterIds
-													bind:webSearchEnabled
-													bind:imageGenerationEnabled
-													bind:selectedImageModelId
-													bind:videoGenerationEnabled
-													bind:selectedVideoModelId
-													bind:codeInterpreterEnabled
-													oauthRedirectHandler={(tool: {
-														id: string;
-														serverId: string;
-														authType?: string | null;
-													}) => oauthRedirectHandler(tool, chatInputDraft)}
-													{onWebSearchToggle}
-													onShowValves={(e) => {
-														const { type, id } = e;
-														selectedValvesType = type;
-														selectedValvesItemId = id;
-														showValvesModal = true;
-														inputMenuCloseOnOutsideClick = false;
-													}}
-												/>
-											{/if}
-										</svelte:fragment>
+								
 									</InputMenu>
 
 									<div

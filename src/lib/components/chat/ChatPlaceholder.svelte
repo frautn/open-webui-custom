@@ -184,20 +184,6 @@
 		</div>
 
 		<!-- Held at the height of either list, so the centred block doesn't jump when it arrives. -->
-		<div class=" w-full min-h-[10.5rem]" in:fade={{ duration: 200, delay: 300 }}>
-			{#if showActivity}
-				<div in:fade={{ duration: 150 }}>
-					<Activity items={$activity ?? []} showIdentifier={!selectedSuggestionPrompts?.length} />
-				</div>
-			{:else if !waitingForActivity}
-				<div in:fade={{ duration: 150 }}>
-					<Suggestions
-						className="grid grid-cols-2"
-						suggestionPrompts={selectedSuggestionPrompts}
-						{onSelect}
-					/>
-				</div>
-			{/if}
-		</div>
+		
 	</div>
 {/key}
